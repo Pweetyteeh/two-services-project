@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e7">
+    <title>QUOTED — Words Worth Keeping</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --paper: #f5f0e7;
+            --ink: #25251f;
+            --muted: #77756c;
+            --orange: #bd572f;
+            --line: #ded6c9;
+            --white: #fffdf8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .page {
+            max-width: 1440px;
+            margin: auto;
+            padding: 0 7%;
+        }
+
+        header {
+            min-height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .edition {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            padding: 90px 0 65px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 55px;
+            align-items: end;
+        }
+
+        .eyebrow {
+            color: var(--orange);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(55px, 8vw, 105px);
+            line-height: 0.98;
+            font-weight: 500;
+            letter-spacing: -5px;
+        }
+
+        h1 em {
+            color: var(--orange);
+            font-weight: 500;
+        }
+
+        .hero-note {
+            max-width: 340px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            padding-bottom: 8px;
+        }
+
+        .featured {
+            background: #e8dfd0;
+            padding: 55px 7%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 3px;
+        }
+
+        .featured::after {
+            content: "“";
+            position: absolute;
+            right: 35px;
+            top: -100px;
+            font-family: "Playfair Display", serif;
+            font-size: 350px;
+            color: rgba(189, 87, 47, 0.09);
+            pointer-events: none;
+        }
+
+        .featured-label {
+            color: var(--orange);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        #quote {
+            max-width: 850px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(29px, 4vw, 51px);
+            line-height: 1.35;
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 45px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(37, 37, 31, 0.16);
+            gap: 20px;
+        }
+
+        .quote-caption {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            border: 1px solid var(--ink);
+            padding: 14px 20px;
+            background: transparent;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        button:hover {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        button.primary {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: white;
+        }
+
+        button.primary:hover {
+            background: #984324;
+        }
+
+        .lower {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            padding: 85px 0;
+        }
+
+        .section-label {
+            font-size: 10px;
+            color: var(--orange);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 42px;
+            line-height: 1.2;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .lower p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .category {
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            padding: 11px 18px;
+            font-size: 11px;
+            color: var(--muted);
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .category:hover,
+        .category.active {
+            background: var(--ink);
+            color: white;
+            border-color: var(--ink);
+        }
+
+        .note-card {
+            background: var(--white);
+            padding: 35px;
+            border-left: 3px solid var(--orange);
+        }
+
+        .note-card .big {
+            font-family: "Playfair Display", serif;
+            font-size: 27px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: var(--ink);
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 28px 0;
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            gap: 15px;
+        }
+
+        #status {
+            color: var(--orange);
+            font-size: 12px;
+            margin-top: 15px;
+            min-height: 18px;
+        }
+
+        @media (max-width: 750px) {
+            .page {
+                padding: 0 6%;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 65px 0 40px;
+                gap: 25px;
+            }
+
+            h1 {
+                letter-spacing: -3px;
+            }
+
+            .featured {
+                padding: 38px 25px;
+            }
+
+            .featured-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .lower {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 60px 0;
+            }
+
+            footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <header>
+            <div class="logo">QUOTED<span>.</span></div>
+
+            <nav class="nav">
+                <span>The Journal</span>
+                <span>Daily Inspiration</span>
+                <span>Our Philosophy</span>
+            </nav>
+
+            <div class="edition">VOL. 001 — EVERY DAY</div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div>
+                    <p class="eyebrow">A collection of perspective</p>
+                    <h1>Words that<br>stay with <em>you.</em></h1>
+                </div>
+
+                <p class="hero-note">
+                    A thoughtful space for ideas, perspective and
+                    the little reminders that make a big difference.
+                    Take a moment. Find a thought worth keeping.
+                </p>
+            </section>
+
+            <section class="featured">
+                <p class="featured-label">✳ Today's featured thought</p>
+
+                <p id="quote">
+                    Great things are done by a series of small
+                    things brought together.
+                </p>
+
+                <div class="featured-bottom">
+                    <span class="quote-caption">A moment of perspective</span>
+
+                    <div class="actions">
+                        <button onclick="copyQuote()">Copy quote ↗</button>
+                        <button class="primary" onclick="loadQuote()">
+                            Discover another →
+                        </button>
+                    </div>
+                </div>
+
+                <p id="status"></p>
+            </section>
+
+            <section class="lower">
+                <div>
+                    <p class="section-label">Explore your perspective</p>
+                    <h2>Different thoughts.<br>Different seasons.</h2>
+                    <p>
+                        Every season calls for a different kind
+                        of reminder. Explore the ideas that speak
+                        to where you are today.
+                    </p>
+
+                    <div class="categories">
+                        <button class="category active" data-category="">All thoughts</button>
+<button class="category" data-category="motivation">Motivation</button>
+<button class="category" data-category="growth">Growth</button>
+<button class="category" data-category="success">Success</button>
+<button class="category" data-category="wisdom">Wisdom</button>
+                    </div>
+                </div>
+
+                <div class="note-card">
+                    <p class="section-label">A note to remember</p>
+                    <p class="big">
+                        “You don't have to have everything figured
+                        out to take the next meaningful step.”
+                    </p>
+                    <p>
+                        Make room for progress. Small beginnings
+                        deserve to be celebrated too.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>QUOTED. — Words worth keeping.</span>
+            <span>Made for thoughtful moments.</span>
+        </footer>
+
+    </div>
+
+    <script>
+let selectedCategory = "";
+
+async function loadQuote() {
+    const quoteElement = document.getElementById("quote");
+    const statusElement = document.getElementById("status");
+
+    quoteElement.style.opacity = "0.3";
+    statusElement.textContent = "Finding your next thought...";
+
+    try {
+        const url = selectedCategory
+            ? `/api/quote?category=${encodeURIComponent(selectedCategory)}`
+            : "/api/quote";
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Quote service unavailable");
+        }
+
+        const data = await response.json();
+
+        quoteElement.textContent = data.quote;
+        statusElement.textContent = "A fresh perspective, just for you.";
+
+    } catch (error) {
+        statusElement.textContent =
+            "We couldn't load a quote. Please try again.";
+
+    } finally {
+        quoteElement.style.opacity = "1";
+    }
+}
+
+function copyQuote() {
+    const quote = document.getElementById("quote").textContent;
+
+    navigator.clipboard.writeText(quote);
+}
+
+document.querySelectorAll(".category").forEach(button => {
+    button.addEventListener("click", () => {
+
+        document.querySelector(".category.active")
+            ?.classList.remove("active");
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.category;
+
+        loadQuote();
+    });
+});
+
+loadQuote();
+</script>
+</body>
+</html>
