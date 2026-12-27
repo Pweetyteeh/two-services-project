@@ -224,3 +224,7 @@ Through this project, I practised:
 **QUOTED — Words Worth Keeping**
 
 A practical project exploring Python microservices and Docker container networking.
+
+## Project Demo
+
+Watch the project demonstration: [QUOTED – Words Worth Keeping](https://drive.google.com/file/d/1Pd_8FN28ryIcyY7diEkjj4ios4mrf9L5/view?usp=sharing)
